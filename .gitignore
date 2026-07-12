@@ -1,0 +1,27 @@
+# Xcode generated project and user state
+IfOnly.xcodeproj/
+*.xcworkspace/xcuserdata/
+*.xcodeproj/xcuserdata/
+DerivedData/
+*.xcuserstate
+
+# Swift Package Manager
+.build/
+.swiftpm/xcode/package.xcworkspace/xcuserdata/
+
+# macOS / Windows / editors
+.DS_Store
+Thumbs.db
+Desktop.ini
+.idea/
+.vscode/
+*.swp
+
+# Secrets and signing
+*.p12
+*.mobileprovision
+*.cer
+.env
+.env.*
+!.env.example
+
