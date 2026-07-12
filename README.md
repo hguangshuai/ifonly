@@ -4,6 +4,10 @@
 
 IfOnly 是一个原生 SwiftUI iOS 趣味回测 App。它让用户选择一只股票、历史买入日和投入本金，立即看到另一条时间线里的资产、收益与回报率。项目由现有 React Web Demo 的产品思路重建，但代码、导航、图表和交互均为原生 iOS 实现。
 
+<p align="center">
+  <img src="docs/screenshots/home.png" alt="IfOnly 后悔药 iOS 首页" width="360">
+</p>
+
 > [!IMPORTANT]
 > 本项目只用于历史数据演示、学习与娱乐，不构成投资建议。MVP 暂未处理复权、分红、税费、滑点、停牌和流动性约束，不能用于真实投资决策。
 

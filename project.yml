@@ -20,8 +20,8 @@ targets:
       - path: App/Sources
         excludes:
           - Resources
-    resources:
       - path: App/Sources/Resources
+        buildPhase: resources
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.hguangshuai.ifonly

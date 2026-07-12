@@ -3,6 +3,7 @@ IfOnly.xcodeproj/
 *.xcworkspace/xcuserdata/
 *.xcodeproj/xcuserdata/
 DerivedData/
+.derived/
 *.xcuserstate
 
 # Swift Package Manager
@@ -24,4 +25,3 @@ Desktop.ini
 .env
 .env.*
 !.env.example
-
