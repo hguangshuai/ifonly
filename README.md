@@ -36,13 +36,13 @@ IfOnly 是一个原生 SwiftUI iOS 趣味回测 App。它让用户选择一只�
 需要当前稳定版 Xcode、Xcode Command Line Tools 和 Homebrew。
 
 ```bash
-git clone <YOUR_REPOSITORY_URL>
+git clone git@github.com:hguangshuai/ifonly.git
 cd IfOnly
 ./scripts/setup-macos.sh
 open IfOnly.xcodeproj
 ```
 
-在 Xcode 中选择 `IfOnly` Scheme 和任意 iPhone Simulator，按 `⌘R` 运行。首次做真机调试时，在 Signing & Capabilities 选择自己的 Team，并将 `PRODUCT_BUNDLE_IDENTIFIER` 改成你的唯一标识。
+在 Xcode 中选择 `IfOnly` Scheme 和任意 iPhone Simulator，按 `⌘R` 运行。首次做真机调试时，在 Signing & Capabilities 选择自己的 Team。当前 Bundle ID 是 `com.hguangshuai.ifonly`；若它不属于你的 Apple Developer Team，请在 `project.yml` 中修改后重新生成工程。
 
 也可以手动执行：
 
@@ -65,6 +65,8 @@ swift test   # 安装 Swift 6 后可运行
 ```
 
 仓库的 `.gitattributes` 固定 Swift/YAML/CSV 为 LF，并忽略 Xcode 用户状态、构建缓存和签名文件，避免 Windows/macOS 换行与工程文件冲突。详见 [`CONTRIBUTING.md`](CONTRIBUTING.md)。
+
+完整开发演示见 [`docs/LOCAL_DEVELOPMENT.md`](docs/LOCAL_DEVELOPMENT.md)，App Store 发布步骤见 [`docs/APP_STORE_RELEASE.md`](docs/APP_STORE_RELEASE.md)。
 
 ## 项目结构
 
