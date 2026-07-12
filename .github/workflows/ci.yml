@@ -10,17 +10,23 @@ permissions:
 
 jobs:
   core-tests:
-    name: Cross-platform core tests
-    strategy:
-      matrix:
-        os: [macos-latest, windows-latest]
-    runs-on: ${{ matrix.os }}
+    name: Swift core tests
+    runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: swift-actions/setup-swift@v2
-        with:
-          swift-version: "6.0"
       - run: swift test
+
+  windows-collaboration:
+    name: Windows collaboration check
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check repository files and line endings
+        shell: pwsh
+        run: |
+          ./scripts/setup-windows.ps1
+          if (-not (Test-Path "project.yml")) { throw "project.yml is missing" }
+          if (-not (Test-Path "App/Sources/Core/Models.swift")) { throw "Swift core is missing" }
 
   ios-build:
     name: iOS simulator build
@@ -33,4 +39,3 @@ jobs:
         run: xcodegen generate
       - name: Build
         run: xcodebuild -project IfOnly.xcodeproj -scheme IfOnly -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build
-

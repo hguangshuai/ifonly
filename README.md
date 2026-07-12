@@ -29,7 +29,7 @@ IfOnly 是一个原生 SwiftUI iOS 趣味回测 App。它让用户选择一只�
 | 数据 | Bundle 内置 UTF-8 CSV |
 | 核心测试 | XCTest |
 | 工程管理 | XcodeGen 2.45.4+ |
-| CI | GitHub Actions：macOS + Windows 核心测试、iOS Simulator 构建 |
+| CI | GitHub Actions：Swift 核心测试、Windows 协作检查、iOS Simulator 构建 |
 
 ## 快速开始（macOS）
 
@@ -111,7 +111,7 @@ MVP 使用最直观的等额份额模型：
 - `main` 始终保持可构建；功能通过 Pull Request 合并。
 - 推荐分支：`feature/...`、`fix/...`、`docs/...`。
 - Tag 使用语义化版本，例如 `v0.1.0`。
-- GitHub Actions 会在 PR 上运行核心测试和无签名 iOS Simulator 构建。
+- GitHub Actions 会在 PR 上运行 Swift 核心测试、Windows 协作检查和无签名 iOS Simulator 构建。
 
 ## 数据与隐私
 

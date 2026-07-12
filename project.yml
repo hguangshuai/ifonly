@@ -26,6 +26,8 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.hguangshuai.ifonly
         PRODUCT_NAME: 后悔药
+        PRODUCT_MODULE_NAME: IfOnly
+        GENERATE_INFOPLIST_FILE: true
         INFOPLIST_KEY_CFBundleDisplayName: 后悔药
         INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.finance
         INFOPLIST_KEY_UIApplicationSceneManifest_Generation: true
@@ -49,3 +51,4 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.hguangshuai.ifonly.tests
+        GENERATE_INFOPLIST_FILE: true
