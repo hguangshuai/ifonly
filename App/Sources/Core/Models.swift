@@ -5,8 +5,35 @@ struct Stock: Identifiable, Hashable {
     let code: String
     let name: String
     let prices: [PricePoint]
+    let adjustment: String
+    let source: String
+    let asOf: Date?
+
+    init(
+        code: String,
+        name: String,
+        prices: [PricePoint],
+        adjustment: String = "none",
+        source: String = "unknown",
+        asOf: Date? = nil
+    ) {
+        self.code = code
+        self.name = name
+        self.prices = prices
+        self.adjustment = adjustment
+        self.source = source
+        self.asOf = asOf
+    }
 
     var latest: PricePoint? { prices.last }
+
+    static func == (lhs: Stock, rhs: Stock) -> Bool {
+        lhs.code == rhs.code
+    }
+
+    func hash(into hasher: inout Hasher) {
+        hasher.combine(code)
+    }
 }
 
 struct PricePoint: Identifiable, Hashable {
@@ -47,4 +74,3 @@ enum InvestmentCalculator {
         )
     }
 }
-

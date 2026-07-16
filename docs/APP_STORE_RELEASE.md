@@ -36,14 +36,14 @@
 - 中文描述、关键词、支持网址、营销网址。
 - 隐私政策公开 HTTPS URL；可先把 `docs/PRIVACY_POLICY.md` 发布到网站或 GitHub Pages。
 - 内容版权、年龄分级、出口合规问卷。
-- 审核联系方式和 Review Notes，解释所有行情均为离线历史数据、无需登录、无真实交易。
+- 审核联系方式和 Review Notes，解释行情来自只读历史数据 API、无需登录且不支持真实交易。
 - iPhone/iPad 截图；如果 UI 相同，Apple 允许提交要求中的最高分辨率截图后自动缩放。
 
 ## 5. 隐私申报
 
-当前版本不登录、不联网、不上传用户输入，也没有分析或广告 SDK，因此 App Privacy 可按真实实现选择“不收集数据”。仓库已加入空声明的 `PrivacyInfo.xcprivacy`。
+当前版本不登录，也没有分析或广告 SDK；但会把股票代码发送给 IfOnly 行情 API。应根据生产服务是否保留访问日志、IP 地址和查询记录如实填写 App Privacy，不能再按“完全离线”申报。仓库中的 `PrivacyInfo.xcprivacy` 当前只声明没有 Required Reason API，不能代替 App Store Connect 的隐私问卷。
 
-仍须提供可公开访问的隐私政策 URL。以后加入行情 API、CloudKit、崩溃统计、广告或分析 SDK 后，必须同时更新隐私政策、Privacy Manifest 和 App Store Connect 的 Privacy Nutrition Label。
+仍须提供可公开访问的隐私政策 URL。生产 API 的日志内容、保留期限、供应商和删除方式必须与隐私政策一致。以后加入 CloudKit、崩溃统计、广告或分析 SDK 后，必须同时更新隐私政策、Privacy Manifest 和 App Store Connect 的 Privacy Nutrition Label。
 
 ## 6. Archive 与上传
 
@@ -63,7 +63,7 @@ Apple 当前要求 iOS App 使用 Xcode 16 或更新版本构建后上传；建�
 3. 收集崩溃、截图、机型、iOS 版本和复现步骤。
 4. 修复后递增 Build Number，重新 Archive/Upload。
 
-至少验证：首次启动、搜索、8 只股票、最早/最晚日期、周末日期、1 千至 100 万本金、横竖屏、深色模式、无网状态、iPad。
+至少验证：首次启动、多个沪深北股票代码、无效/退市代码、最早/最晚日期、周末日期、1 千至 100 万本金、横竖屏、深色模式、API 超时、无网状态和 iPad。
 
 ## 8. 提交审核与发布
 
@@ -85,4 +85,3 @@ Apple 当前要求 iOS App 使用 Xcode 16 或更新版本构建后上传；建�
 - [ ] App Icon、截图、描述和支持页面齐全
 - [ ] TestFlight 内测完成
 - [ ] Version `1.0.0`，Build Number 唯一
-

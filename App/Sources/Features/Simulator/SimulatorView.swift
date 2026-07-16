@@ -7,6 +7,13 @@ struct SimulatorView: View {
     @State private var selectedDate = Date()
 
     private var availablePrices: [PricePoint] { stock.prices }
+    private var chartPrices: [PricePoint] {
+        guard availablePrices.count > 800 else { return availablePrices }
+        let step = max(1, availablePrices.count / 800)
+        var sampled = stride(from: 0, to: availablePrices.count, by: step).map { availablePrices[$0] }
+        if let latest = availablePrices.last, sampled.last != latest { sampled.append(latest) }
+        return sampled
+    }
     private var selectedPoint: PricePoint? {
         availablePrices.min { abs($0.date.timeIntervalSince(selectedDate)) < abs($1.date.timeIntervalSince(selectedDate)) }
     }
@@ -37,11 +44,11 @@ struct SimulatorView: View {
     private var chart: some View {
         VStack(alignment: .leading, spacing: 12) {
             HStack {
-                Text("历史收盘价").font(.headline)
+                Text("历史前复权价").font(.headline)
                 Spacer()
                 Text(stock.code).foregroundStyle(.secondary)
             }
-            Chart(availablePrices) { point in
+            Chart(chartPrices) { point in
                 LineMark(x: .value("日期", point.date), y: .value("价格", point.close))
                     .foregroundStyle(AppTheme.purple.gradient)
                     .interpolationMethod(.catmullRom)
@@ -80,7 +87,7 @@ struct SimulatorView: View {
     }
 
     private var disclaimer: some View {
-        Label("历史数据仅供趣味回测与学习，不构成投资建议。暂未计入分红、复权、税费与滑点。", systemImage: "info.circle")
+        Label("历史前复权数据仅供趣味回测与学习，不构成投资建议。暂未计入税费、滑点、停牌与流动性约束。", systemImage: "info.circle")
             .font(.footnote).foregroundStyle(.secondary).padding(.horizontal, 4)
     }
 }
@@ -116,4 +123,3 @@ private struct ResultCard: View {
         }
     }
 }
-

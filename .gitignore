@@ -10,6 +10,12 @@ DerivedData/
 .build/
 .swiftpm/xcode/package.xcworkspace/xcuserdata/
 
+# Python market API
+.venv/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+
 # macOS / Windows / editors
 .DS_Store
 Thumbs.db
