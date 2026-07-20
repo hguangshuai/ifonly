@@ -25,7 +25,7 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.hguangshuai.ifonly
-        PRODUCT_NAME: 后悔药
+        PRODUCT_NAME: IfOnly
         PRODUCT_MODULE_NAME: IfOnly
         GENERATE_INFOPLIST_FILE: true
         INFOPLIST_KEY_CFBundleDisplayName: 后悔药
@@ -35,6 +35,7 @@ targets:
         INFOPLIST_KEY_UILaunchScreen_Generation: true
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        INFOPLIST_KEY_NSLocalNetworkUsageDescription: 后悔药在本地开发时连接行情服务。
         TARGETED_DEVICE_FAMILY: "1,2"
         SUPPORTS_MACCATALYST: true
     scheme:
