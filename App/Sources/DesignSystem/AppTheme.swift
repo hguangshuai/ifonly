@@ -10,5 +10,15 @@ extension Double {
     var cny: String {
         formatted(.currency(code: "CNY").precision(.fractionLength(0...2)))
     }
+
+    var signedPercent: String {
+        formatted(.percent.precision(.fractionLength(1)).sign(strategy: .always(includingZero: false)))
+    }
+}
+
+extension Date {
+    var cardDay: String {
+        formatted(.dateTime.year().month().day().locale(Locale(identifier: "zh_CN")))
+    }
 }
 

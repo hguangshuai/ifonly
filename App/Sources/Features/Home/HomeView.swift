@@ -12,6 +12,10 @@ struct HomeView: View {
         ScrollView {
             LazyVStack(spacing: 16) {
                 hero
+                if repository.stocks.count > 1 {
+                    NavigationLink { ComparisonView(stocks: repository.stocks) } label: { comparisonEntry }
+                        .buttonStyle(.plain)
+                }
                 ForEach(repository.search(query)) { stock in
                     NavigationLink(value: stock) { StockRow(stock: stock) }
                         .buttonStyle(.plain)
@@ -28,6 +32,20 @@ struct HomeView: View {
         .navigationDestination(for: Stock.self) { stock in
             SimulatorView(stock: stock)
         }
+    }
+
+    private var comparisonEntry: some View {
+        HStack(spacing: 14) {
+            Image(systemName: "list.number").font(.title3.bold()).foregroundStyle(AppTheme.coral)
+                .frame(width: 44, height: 44).background(AppTheme.coral.opacity(0.12), in: Circle())
+            VStack(alignment: .leading, spacing: 3) {
+                Text("没买哪只最后悔？").font(.headline)
+                Text("同一天、同一笔钱，多只一起比").font(.caption).foregroundStyle(.secondary)
+            }
+            Spacer()
+            Image(systemName: "chevron.right").font(.caption.bold()).foregroundStyle(.tertiary)
+        }
+        .padding().background(.background, in: RoundedRectangle(cornerRadius: 18))
     }
 
     private var hero: some View {

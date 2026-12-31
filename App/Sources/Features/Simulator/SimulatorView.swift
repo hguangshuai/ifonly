@@ -5,11 +5,10 @@ struct SimulatorView: View {
     let stock: Stock
     @State private var investment = 10_000.0
     @State private var selectedDate = Date()
+    @State private var showsShareCard = false
 
     private var availablePrices: [PricePoint] { stock.prices }
-    private var selectedPoint: PricePoint? {
-        availablePrices.min { abs($0.date.timeIntervalSince(selectedDate)) < abs($1.date.timeIntervalSince(selectedDate)) }
-    }
+    private var selectedPoint: PricePoint? { stock.price(near: selectedDate) }
     private var result: RegretResult? {
         guard let buy = selectedPoint, let latest = stock.latest else { return nil }
         return InvestmentCalculator.calculate(investment: investment, buyPrice: buy.close, currentPrice: latest.close)
@@ -21,6 +20,8 @@ struct SimulatorView: View {
                 chart
                 controls
                 if let result { ResultCard(result: result, date: selectedPoint?.date) }
+                Text("行情数据截至 \(stock.latest?.date.cardDay ?? "—")")
+                    .font(.caption).foregroundStyle(.secondary)
                 disclaimer
             }.padding()
         }
@@ -28,6 +29,15 @@ struct SimulatorView: View {
         .navigationTitle(stock.name)
         .navigationBarTitleDisplayMode(.inline)
         .onAppear { selectedDate = defaultDate }
+        .toolbar {
+            Button { showsShareCard = true } label: { Label("分享卡片", systemImage: "square.and.arrow.up") }
+                .disabled(result == nil)
+        }
+        .sheet(isPresented: $showsShareCard) {
+            if let result, let content = ShareCardContent(stock: stock, buy: selectedPoint, result: result) {
+                ShareCardSheet(content: content)
+            }
+        }
     }
 
     private var defaultDate: Date {
